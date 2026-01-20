@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Registration Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            padding-top: 50px;
+        }
+        form {
+            background-color: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #aaa;
+            width: 300px;
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .form-control {
+            margin-bottom: 15px;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        .error {
+            color: red;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+        .success {
+            color: green;
+            font-size: 14px;
+            text-align: center;
+            margin-top: 10px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #4285F4;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #357ae8;
+        }
+    </style>
+</head>
+<body>
+
+    <form id="registrationForm">
+        <h2>User Registration</h2>
+        
+        <div class="form-control">
+            <label>Username:</label>
+            <input type="text" id="username" placeholder="Enter username">
+            <div class="error" id="usernameError"></div>
+        </div>
+        
+        <div class="form-control">
+            <label>Email ID:</label>
+            <input type="email" id="email" placeholder="Enter email">
+            <div class="error" id="emailError"></div>
+        </div>
+        
+        <div class="form-control">
+            <label>Password:</label>
+            <input type="password" id="password" placeholder="Enter password">
+            <div class="error" id="passwordError"></div>
+        </div>
+        
+        <div class="form-control">
+            <label>Age:</label>
+            <input type="number" id="age" placeholder="Enter age">
+            <div class="error" id="ageError"></div>
+        </div>
+        
+        <button type="submit">Submit</button>
+        <div class="success" id="successMessage"></div>
+    </form>
+
+    <script>
+       
+        const form = document.getElementById('registrationForm');
+        const username = document.getElementById('username');
+        const email = document.getElementById('email');
+        const password = document.getElementById('password');
+        const age = document.getElementById('age');
+
+        
+        const usernameError = document.getElementById('usernameError');
+        const emailError = document.getElementById('emailError');
+        const passwordError = document.getElementById('passwordError');
+        const ageError = document.getElementById('ageError');
+        const successMessage = document.getElementById('successMessage');
+
+        
+        username.addEventListener('keyup', () => {
+            if (username.value.trim() === '') {
+                usernameError.textContent = 'Username is required';
+            } else if (username.value.trim().length < 3) {
+                usernameError.textContent = 'Username must be at least 3 characters';
+            } else {
+                usernameError.textContent = '';
+            }
+        });
+
+        email.addEventListener('keyup', () => {
+            const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+            if (email.value.trim() === '') {
+                emailError.textContent = 'Email is required';
+            } else if (!email.value.match(emailPattern)) {
+                emailError.textContent = 'Enter a valid email';
+            } else {
+                emailError.textContent = '';
+            }
+        });
+
+        password.addEventListener('keyup', () => {
+            if (password.value.trim() === '') {
+                passwordError.textContent = 'Password is required';
+            } else if (password.value.length < 6) {
+                passwordError.textContent = 'Password must be at least 6 characters';
+            } else {
+                passwordError.textContent = '';
+            }
+        });
+
+        age.addEventListener('keyup', () => {
+            const ageValue = parseInt(age.value);
+            if (age.value.trim() === '') {
+                ageError.textContent = 'Age is required';
+            } else if (isNaN(ageValue) || ageValue < 1 || ageValue > 120) {
+                ageError.textContent = 'Enter a valid age between 1 and 120';
+            } else {
+                ageError.textContent = '';
+            }
+        });
+
+        
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            
+            username.dispatchEvent(new Event('keyup'));
+            email.dispatchEvent(new Event('keyup'));
+            password.dispatchEvent(new Event('keyup'));
+            age.dispatchEvent(new Event('keyup'));
+
+            
+            if (
+                usernameError.textContent === '' &&
+                emailError.textContent === '' &&
+                passwordError.textContent === '' &&
+                ageError.textContent === ''
+            ) {
+                successMessage.textContent = 'Registration Successful!';
+                form.reset(); 
+                successMessage.textContent = '';
+            }
+        });
+    </script>
+</body>
+</html>
